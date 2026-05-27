@@ -7,3 +7,6 @@ build/
 .eggs/
 *.so
 .DS_Store
+assets/
+data/
+claude_scripts/
