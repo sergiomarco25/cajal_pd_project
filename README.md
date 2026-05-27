@@ -47,15 +47,15 @@ The key design principle: **each level progressively withdraws guidance.** Level
 
 ## For instructors
 
-### What to adapt
-- **The dataset.** Choose data from your own domain. The structure (3 levels, progressive independence) transfers to any dataset with both single-cell and spatial modalities.
-- **The difficulty calibration.** This example assumes students are 1st-year PhD biologists with varying programming experience. Adjust the amount of scaffolding in Level 1 based on your students.
-- **The paper.** The reproduce-a-paper format in Level 2 works with any well-documented published study. Pick a paper with clear figures and accessible data.
+Your projects will be different from this one — different data, different biological questions, different modalities, possibly different languages or tools. That's the point. This example is not a template to fill in; it's a reference for the **pedagogical progression** and the balance between guidance and independence.
 
-### What to keep
-- **The 3-level structure.** Guided → reproduce → independent is a natural arc that works for 8 days.
-- **The "don't reveal the paper" approach in Level 1.** Students discover the biology themselves before learning what the authors found.
-- **Real data, real analysis.** These are not toy examples — students work with the same data that produced a Cancer Cell paper.
+The elements worth reproducing in your own project:
+- **Progressive withdrawal of scaffolding.** Early on, students get conceptual explanations and pointers to functions. By the end, they get a research question and a blank notebook. The transition should feel natural, not abrupt.
+- **Students write the code, not you.** The student notebooks contain guidance, not solutions. Even in Level 1, students implement every step themselves.
+- **Withholding the paper initially.** Having students analyze data before knowing the published interpretation forces genuine discovery and builds confidence. The paper reveal then becomes a moment of validation (or productive confusion).
+- **Reproducing published figures as a learning device.** Trying to replicate a specific panel from a paper — and investigating why your result differs — teaches more about methods than any tutorial.
+- **The leap to independence.** Level 3 asks students to formulate their own question and pursue it. This is uncomfortable but essential. They have 3 days and an instructor to help — that's enough to attempt something real.
+- **Both exploratory and publication-quality figures.** Students should learn that quick-and-dirty plots for themselves and polished figures for others are different skills, both necessary.
 
 ### Solution notebooks
 The solution notebooks contain **one possible solution** with fully executed outputs. The cell type annotations, parameter choices, and analytical approaches represent reasonable defaults — not the only correct answers. Students may (and should) arrive at somewhat different results depending on their choices.
