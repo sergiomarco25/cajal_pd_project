@@ -1,79 +1,96 @@
-# CAJAL Computational Mini-Project — Example
+# Investigating Spatiotemporal Dynamics of Parkinson Disease-Associated Molecular Features Across Brain Regions
 
-This repository is an **example project** for the computational instructors of the CAJAL Advanced Neuroscience Training course "Neuromics — Single-Cell and Spatial Omics in the Nervous System" (Bordeaux, 2026).
+**CAJAL Advanced Neuroscience Training Course — Neuromics: Single-Cell and Spatial Omics in the Nervous System (Bordeaux, 2026)**
 
-It is meant to show one way a project could be structured — how to divide the work into levels of increasing difficulty, what balance to strike between guidance and independence, and what a complete project (student notebooks + instructor solutions) looks like in practice. Instructors should use this as inspiration and adapt the structure to their own datasets and research questions.
+**Instructor:** Sergio Marco Salas (Helmholtz Munich, Germany)
 
-## The project
+## Background
 
-**Title:** Decoding the Glioblastoma Microenvironment: From Single Cells to Spatial Architecture
+Parkinson's disease (PD) is the second most common neurodegenerative disorder, yet we still lack a clear understanding of the molecular changes that unfold across the brain during progression. Although PD affects regions ranging from the brainstem to the cortex, it remains uncertain whether different cell types and circuits exhibit distinct vulnerabilities or disease-driven transcriptional programs. Recent single-cell and spatial transcriptomics studies suggest that specific neuronal subtypes, glia, and immune-related cells may activate unique stress or inflammatory pathways, but their spatial organization and relationship to clinical progression are not well defined.
 
-**Data:** scRNA-seq and Xenium spatial transcriptomics from a mouse GBM model treated with anti-CSF-1R immunotherapy (Watson et al., *Cancer Cell* 2024; [DOI](https://doi.org/10.1016/j.ccell.2024.08.012)). GEO accessions: [GSE229409](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229409) (scRNA-seq), [GSE266969](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266969) (Xenium).
+In this project, we will map PD-associated molecular programs across regions and timepoints, linking them to pathological metadata (Braak stage, sex, age, etc.). By integrating spatial and single-cell data from different studies, we aim to identify cell-type-specific signatures of vulnerability and reveal how these states are organized across the diseased brain.
+
+## Objectives
+
+- **Identify Multicellular Programs:** Characterize coordinated transcriptional signatures across glial and neuronal populations.
+- **Map Disease Progression:** Correlate these programs with Braak stages to determine their timing and abundance throughout the disease trajectory.
+- **Dissociate Pathology from Gene Expression:** Evaluate the relationship between molecular programs and physical Lewy body (LB) burden.
+- **Analyze Cellular Crosstalk:** Identify altered ligand-receptor interactions that drive coordination between glia and neurons in the PD striatum.
+- **Assess Global vs. Regional Patterns:** Test whether striatal glial signatures are region-specific or reflected across the broader pathological spectrum.
+
+## Methodology
+
+- Single-nucleus RNA sequencing (snRNA-seq) preprocessing
+- Spatial transcriptomics preprocessing
+- Single-cell and spatial data integration
+- Ligand-receptor communication analysis
+- Module scoring and signature quantification
+- Multi-region data integration and meta-analysis
+- Histopathological and immunohistochemical correlation
+- Multicellular program modeling
+
+## How the levels work
+
+| Level | Focus | What students do |
+|-------|-------|------------------|
+| **1** | scRNA-seq analysis | Analyze the multi-region snRNA-seq dataset: QC, normalization, clustering, cell type annotation, differential expression across brain regions and disease stages |
+| **2** | Spatial transcriptomics | Process and analyze Xenium spatial data from the caudate/putamen cohort; spatial cell typing, neighborhood analysis, and integration with the snRNA-seq reference |
+| **3** | Advanced integration | Signature identification, ligand-receptor analysis, patient heterogeneity assessment, and cross-modal integration of single-cell and spatial datasets |
+
+## Datasets
+
+### Core dataset: Multi-region snRNA-seq atlas
+
+A multi-region single-nucleus transcriptomic atlas of Parkinson's disease, comprising snRNA-seq and whole-genome sequencing data across multiple brain regions and disease stages.
+
+- **Data descriptor:** [Kamath et al., *Scientific Data* (2024)](https://www.nature.com/articles/s41597-024-04117-y)
+- **Extended analysis:** [Agarwal et al. (2025)](https://pubmed.ncbi.nlm.nih.gov/40766144/)
+- **Download:** [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/d5d0df8f-4eee-49d8-a221-a288f50a1590)
+
+### Caudate/putamen cohort: Single-cell and spatial data
+
+A second cohort with single-cell and spatial transcriptomics (Xenium) data from the caudate and putamen.
+
+- **References:**
+  - [Martirosyan et al. (2025) — preprint](https://www.biorxiv.org/content/10.1101/2025.01.15.633167v1)
+  - [Marco Salas, Kukanja et al. (2025) — preprint](https://assets-eu.researchsquare.com/files/rs-9520754/v1_covered_dadb8f6b-8423-4746-98b1-41c7ee9f5514.pdf)
+
+#### Xenium spatial data
+
+**PD donors:**
+- [Zenodo: 15393965](https://zenodo.org/records/15393965)
+- [Zenodo: 15395905](https://zenodo.org/records/15395905)
+- [Zenodo: 15396670](https://zenodo.org/records/15396670)
+
+**Healthy donors:**
+- [Zenodo: 11534381](https://zenodo.org/records/11534381)
+- [Zenodo: 11609973](https://zenodo.org/records/11609973)
+- [Zenodo: 11612060](https://zenodo.org/records/11612060)
+- [Zenodo: 11615246](https://zenodo.org/records/11615246)
+
+### Additional references
+
+- [Parkinson's Disease: Molecular Mechanisms and Biomarkers — *Biomolecules* (2025)](https://www.mdpi.com/2218-273X/16/1/156)
 
 ## Structure
 
 ```
 notebooks/
-  level1/
-    00_python_foundations_student.ipynb   # Level 0: Python/numpy/pandas basics (1 day, optional)
-    01_scrna_analysis_student.ipynb       # Level 1: scRNA-seq analysis (2–3 days)
-    01_scrna_analysis_solution.ipynb      # Instructor solution with verified outputs
-  level2/
-    02_spatial_analysis_student.ipynb     # Level 2: Reproduce paper with spatial data (2.5–3 days)
-    02_spatial_analysis_solution.ipynb    # Instructor solution with verified outputs
-  level3/
-    03_advanced_analysis_student.ipynb    # Level 3: Independent research project (3 days)
-    03_advanced_analysis_solution.ipynb   # Instructor solution (one possible approach)
+  level1/                                  # scRNA-seq analysis
+  level2/                                  # Spatial transcriptomics
+  level3/                                  # Advanced integration
 
-scripts/                                 # Data download and preparation (reproducible)
-  01_download_scrna.sh
-  02_download_xenium.sh
-  03_prepare_data.py
-
-src/cajal_utils/                         # Small helper library
-docs/                                    # Background document, progress reports
+scripts/                                   # Data download and preparation
+src/                                       # Helper utilities
+docs/                                      # Background documents, progress reports
 ```
-
-## How the levels work
-
-| Level | Days | What students get | What students do |
-|-------|------|-------------------|------------------|
-| **0** | 1 | Guided exercises with code snippets to try | Learn AnnData, numpy, pandas, matplotlib, how to read docs |
-| **1** | 2–3 | Descriptions of each analysis step, both scanpy and raw numpy/scipy approaches shown | Write the full scRNA-seq pipeline: QC, normalization, clustering, cell type annotation, DE |
-| **2** | 2.5–3 | The paper reveal, pointers to background reading, suggested panels to reproduce | Reproduce 2–3 figures from the paper, critically evaluate discrepancies |
-| **3** | 3 | Open biological questions, planning template | Design and execute an independent research question that goes beyond the paper |
-
-The key design principle: **each level progressively withdraws guidance.** Level 0 has example code to run. Level 1 names functions and concepts but students write everything. Level 2 points to the paper and asks students to figure out the implementation. Level 3 gives only a research prompt and a blank notebook.
-
-## For instructors
-
-Your projects will be different from this one — different data, different biological questions, different modalities, possibly different languages or tools. That's the point. This example is not a template to fill in; it's a reference for the **pedagogical progression** and the balance between guidance and independence.
-
-The elements worth reproducing in your own project:
-- **Progressive withdrawal of scaffolding.** Early on, students get conceptual explanations and pointers to functions. By the end, they get a research question and a blank notebook. The transition should feel natural, not abrupt.
-- **Students write the code, not you.** The student notebooks contain guidance, not solutions. Even in Level 1, students implement every step themselves.
-- **Withholding the paper initially.** Having students analyze data before knowing the published interpretation forces genuine discovery and builds confidence. The paper reveal then becomes a moment of validation (or productive confusion).
-- **Reproducing published figures as a learning device.** Trying to replicate a specific panel from a paper — and investigating why your result differs — teaches more about methods than any tutorial.
-- **The leap to independence.** Level 3 asks students to formulate their own question and pursue it. This is uncomfortable but essential. They have 3 days and an instructor to help — that's enough to attempt something real.
-- **Both exploratory and publication-quality figures.** Students should learn that quick-and-dirty plots for themselves and polished figures for others are different skills, both necessary.
-
-### Solution notebooks
-The solution notebooks contain **one possible solution** with fully executed outputs. The cell type annotations, parameter choices, and analytical approaches represent reasonable defaults — not the only correct answers. Students may (and should) arrive at somewhat different results depending on their choices.
 
 ## Setup
 
 ```bash
-# Clone and set up environment
-git clone <this-repo>
-cd cajal_comp_proj
+git clone https://github.com/sergiomarco25/cajal_pd_project.git
+cd cajal_pd_project
 uv venv && uv pip install -e "."
-
-# Download and prepare data (~440 MB download)
-bash scripts/01_download_scrna.sh
-bash scripts/02_download_xenium.sh
-uv run python scripts/03_prepare_data.py
-
-# Launch JupyterLab
 uv run jupyter lab
 ```
 
